@@ -1,6 +1,6 @@
 # Publication status — 31 December 2026
 
-This repository currently contains the project overview, attribution/provenance notices, change log and this status record. The complete editable KiCad source archive is not yet published here.
+This repository contains the project overview, attribution/provenance notices, change log, publication status and a J1 Hirose candidate folder. The complete editable KiCad source archive is not yet published here.
 
 ## Latest working files inspected
 
@@ -16,15 +16,19 @@ The J6 orientation review R2 archive contains 136 files, the same file set as th
 
 The separate R2 candidate targets Hirose FH12-20S-0.5SH(55), part code CL0586-0524-9-55, using the manufacturer's recommended mounting pattern.
 
-Its accompanying README records:
+The repository now contains:
+- `candidates/J1_Hirose/Hirose_FH12-20S-0.5SH_55_SP_R2.kicad_mod`
+- `candidates/J1_Hirose/README.md`
+
+The candidate geometry notes record:
 - 20 contacts at 0.50 mm pitch and 0.30 mm contact-pad width;
 - contact-pad row centred at Y=-2.25 mm relative to mounting lands at Y=0, giving a stated 0.50 mm edge-to-edge gap;
 - mounting lands 1.80 × 2.20 mm at ±6.65 mm centres;
 - project pin numbering retained as 20 at top and 1 at bottom at the existing -90° PCB rotation.
 
-**Limitations explicitly recorded by the candidate:** its F.Fab body outline is inherited from the previous Würth-derived footprint and has not been rebuilt from the Hirose body outline. No placement, clearance, routing, 3D fit or DRC validation has been performed on a PCB copy. The candidate must not be used for manufacture.
+**Repository-copy qualification:** the uploaded KiCad footprint was transferred as reformatted text. Its pad geometry, numbering, UUIDs and footprint properties were retained, but the file is not byte-for-byte identical to the archive member. The original R2 archive remains the source of record. The internal KiCad footprint name retains the R1 suffix.
 
-The candidate footprint file itself has not been added to this repository yet. It should be added as the exact complete file from the R2 archive, not reconstructed or partially copied.
+**Limitations explicitly recorded by the candidate:** its F.Fab body outline is inherited from the previous Würth-derived footprint and has not been rebuilt from the Hirose body outline. No placement, clearance, routing, 3D fit or DRC validation has been performed on a PCB copy. The candidate must not be used for manufacture.
 
 ## J2 review
 
@@ -33,7 +37,7 @@ The latest supplied 1:1 J2 review is R5 for JUSHUO AFA07-S15FCC-00. It is a pape
 ## Publication and engineering gates
 
 1. Preserve the 0.15 and J6-orientation R2 archives as immutable working snapshots.
-2. Incorporate J1 candidate R2 into a separate PCB copy only after checking its pad geometry and orientation against the official Hirose drawing.
+2. Integrate J1 candidate R2 into a separate PCB copy only after checking its pad geometry and orientation against the official Hirose drawing.
 3. Rebuild the J1 F.Fab outline from the Hirose drawing; inspect the 3D body separately.
 4. Check placement, edge clearance, routing and connector access on the PCB copy, then run fresh KiCad ERC/DRC.
 5. Decide and document the licence for original interposer material.
