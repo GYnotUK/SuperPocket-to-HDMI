@@ -1,28 +1,43 @@
 # Publication status — 31 December 2026
 
-This repository has been initialized with project overview, attribution, provenance and change-history documentation.
+This repository currently contains the project overview, attribution/provenance notices, change log and this status record. The complete editable KiCad source archive is not yet published here.
 
-## What is published here now
+## Latest working files inspected
 
-- `README.md` — project overview, limitations and connector warning.
-- `NOTICE.md` — Olimex and KiCad provenance notes.
-- `CHANGES.md` — initial change/provenance record.
+- Main CAD snapshot: `SuperPocket_AV_0_15.zip`.
+- Latest working archive supplied: `SuperPocket_AV_0_15_J6_3D_orientation_review_R2.zip`.
+- Separate J1 candidate: `J1_Hirose_Footprint_Candidate_R2.zip`.
+- J1 1:1 review: `J1_Hirose_FH12_1to1_alignment_check_R2.pdf`.
+- J2 1:1 review: `J2_AFA07_S15FCC_1to1_alignment_check_R5.pdf`.
 
-## What is not published yet
+The J6 orientation review R2 archive contains 136 files, the same file set as the 0.15 archive. A byte comparison found one changed file only: `Interposer/SuperPocket_AV_0_15.kicad_pcb` (the board file changed by six bytes). This is a narrow 3D-orientation review update, not a new fully validated board revision. The working archive should be preserved intact.
 
-The complete KiCad 0.15 design archive and associated source files are **not yet present**. This is a deliberate distinction: the repository is not yet a complete corresponding-source release.
+## J1 Hirose candidate R2 — not released for manufacture
 
-## Known engineering item
+The separate R2 candidate targets Hirose FH12-20S-0.5SH(55), part code CL0586-0524-9-55, using the manufacturer's recommended mounting pattern.
 
-The 0.15 archive's J1 footprint is for Würth 687120149022. The intended connector is Hirose FH12-20S-0.5SH(55). A separate Hirose footprint candidate and 1:1 review material exist in the project working files, but the candidate must be checked and incorporated into a new clearly identified CAD revision before manufacture. Do not silently overwrite the historical 0.15 files.
+Its accompanying README records:
+- 20 contacts at 0.50 mm pitch and 0.30 mm contact-pad width;
+- contact-pad row centred at Y=-2.25 mm relative to mounting lands at Y=0, giving a stated 0.50 mm edge-to-edge gap;
+- mounting lands 1.80 × 2.20 mm at ±6.65 mm centres;
+- project pin numbering retained as 20 at top and 1 at bottom at the existing -90° PCB rotation.
 
-J2 alignment review has also progressed beyond the original 0.15 printout. The current R5 review output should be treated as a review artifact, not proof of a physically verified connector fit.
+**Limitations explicitly recorded by the candidate:** its F.Fab body outline is inherited from the previous Würth-derived footprint and has not been rebuilt from the Hirose body outline. No placement, clearance, routing, 3D fit or DRC validation has been performed on a PCB copy. The candidate must not be used for manufacture.
 
-## Next publication steps
+The candidate footprint file itself has not been added to this repository yet. It should be added as the exact complete file from the R2 archive, not reconstructed or partially copied.
 
-1. Review the latest J1 Hirose footprint candidate and J1/J2 1:1 review outputs.
-2. Make a new CAD revision containing the approved connector footprint(s).
-3. Decide the licence for original interposer material.
-4. Include the applicable complete licence texts and retain all third-party notices.
-5. Add the complete editable KiCad source and supporting documents.
-6. Record fresh ERC/DRC results and clearly separate untested audio claims from verified facts.
+## J2 review
+
+The latest supplied 1:1 J2 review is R5 for JUSHUO AFA07-S15FCC-00. It is a paper/alignment review artifact, not evidence of physical fit or electrical validation. Keep earlier R1–R4 outputs as history if they are useful; do not represent R5 as manufacturer approval.
+
+## Publication and engineering gates
+
+1. Preserve the 0.15 and J6-orientation R2 archives as immutable working snapshots.
+2. Incorporate J1 candidate R2 into a separate PCB copy only after checking its pad geometry and orientation against the official Hirose drawing.
+3. Rebuild the J1 F.Fab outline from the Hirose drawing; inspect the 3D body separately.
+4. Check placement, edge clearance, routing and connector access on the PCB copy, then run fresh KiCad ERC/DRC.
+5. Decide and document the licence for original interposer material.
+6. Publish complete editable source, all required third-party notices and complete applicable licence texts.
+7. Keep the proposed LT8912B audio route clearly labelled untested until physical HDMI video/audio operation is demonstrated.
+
+No PCBWay manufacturing files should be generated from the current candidate without those checks.
